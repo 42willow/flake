@@ -34,6 +34,7 @@ in {
       aerospace.enable = false;
       glide.enable = true;
       jankyborders.enable = false;
+      kanata.enable = true;
       skhd.enable = false;
       yabai.enable = false;
     };

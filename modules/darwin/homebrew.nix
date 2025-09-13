@@ -1,4 +1,8 @@
 {
+  environment.systemPath = [
+    "/opt/homebrew/bin"
+  ];
+
   homebrew = {
     enable = true;
     onActivation = {
@@ -49,7 +53,7 @@
       "linearmouse"
       "middleclick"
       "obsidian"
-      "tailscale"
+      "tailscale-app"
       "vesktop"
       # "affinity"
       # "altserver"

@@ -1,0 +1,14 @@
+(defcfg
+  process-unmapped-keys yes
+  macos-dev-names-include (
+    "Apple Internal Keyboard / Trackpad"
+  )
+)
+
+(defsrc
+  caps
+)
+
+(deflayer base
+  bspc
+)
