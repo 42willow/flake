@@ -3,6 +3,7 @@
     ./actual.nix
     ./calibre-server.nix
     ./dispatcharr.nix
+    ./docuseal.nix
     ./freshrss.nix
     ./gatus.nix
     ./gonic.nix

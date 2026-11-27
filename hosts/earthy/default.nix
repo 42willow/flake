@@ -28,6 +28,7 @@ in {
       actual.enable = true;
       calibre-server.enable = true;
       dispatcharr.enable = false;
+      docuseal.enable = true;
       freshrss.enable = true;
       gatus.enable = true;
       gonic.enable = true;
