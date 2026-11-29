@@ -1,6 +1,7 @@
 {
   imports = [
     ./alacritty.nix
+    ./attic-client.nix
     ./atuin.nix
     ./beets.nix
     ./delta.nix
