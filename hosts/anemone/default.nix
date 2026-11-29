@@ -7,9 +7,10 @@
 }: {
   imports = [
     ./hardware.nix
+    ./klipper
     ./mainsail.nix
     ./moonraker.nix
-    ./klipper
+    ./users.nix
     inputs.nixos-hardware.nixosModules.raspberry-pi-3
     (modulesPath + "/installer/scan/not-detected.nix")
     (modulesPath + "/installer/sd-card/sd-image-aarch64.nix")
@@ -49,5 +50,19 @@
     localUsers = true;
   };
 
+  documentation.enable = false;
+  xdg = {
+    icons.enable = false;
+    mime.enable = false;
+    sounds.enable = false;
+  };
+  i18n = {
+    defaultLocale = "en_AU.UTF-8";
+    supportedLocales = [
+      "en_AU.UTF-8/UTF-8"
+      "en_US.UTF-8/UTF-8"
+      "C.UTF-8/UTF-8"
+    ];
+  };
   environment.systemPackages = [pkgs.ghostty.terminfo];
 }

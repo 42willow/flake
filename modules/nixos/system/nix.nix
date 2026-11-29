@@ -23,12 +23,10 @@
 
   environment = {
     systemPackages = with pkgs; [
-      gparted
       vim
       wget
       curl
       git
-      sops
     ];
   };
 

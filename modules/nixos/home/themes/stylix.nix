@@ -4,10 +4,12 @@
   osConfig,
   lib,
   ...
-}: {
+}: let
+  inherit (osConfig) nest;
+in {
   imports = [inputs.stylix.homeModules.stylix];
 
-  config = lib.mkIf osConfig.nest.profiles.graphical.enable {
+  config = lib.mkIf nest.profiles.graphical.enable {
     stylix = {
       enable = true;
       autoEnable = false;

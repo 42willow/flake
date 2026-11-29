@@ -1,6 +1,14 @@
-{config, ...}: {
+{
+  lib,
+  config,
+  osConfig,
+  ...
+}: let
+  inherit (lib) mkDefault;
+  inherit (osConfig) nest;
+in {
   programs.git = {
-    lfs.enable = true;
+    lfs.enable = mkDefault (!nest.profiles.headless.enable);
 
     settings = {
       user = {

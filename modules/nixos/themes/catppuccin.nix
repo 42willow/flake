@@ -1,19 +1,23 @@
 {
   inputs,
   config,
+  lib,
   ...
-}: {
-  imports = [
-    inputs.catppuccin.nixosModules.catppuccin
-  ];
+}: let
+  inherit (lib) mkIf;
+  inherit (config) nest;
+in {
+  imports = [inputs.catppuccin.nixosModules.catppuccin];
 
-  catppuccin = {
-    flavor = "macchiato";
-    accent = "pink";
-    cache.enable = true;
+  config = mkIf nest.profiles.graphical.enable {
+    catppuccin = {
+      flavor = "macchiato";
+      accent = "pink";
+      cache.enable = true;
 
-    tty.enable = true;
-    fcitx5.enable = config.i18n.inputMethod.enable;
-    sddm.enable = config.services.displayManager.sddm.enable;
+      tty.enable = true;
+      fcitx5.enable = config.i18n.inputMethod.enable;
+      sddm.enable = config.services.displayManager.sddm.enable;
+    };
   };
 }

@@ -1,13 +1,21 @@
-{inputs, ...}: {
-  imports = [
-    inputs.catppuccin.homeModules.catppuccin
-  ];
+{
+  inputs,
+  lib,
+  osConfig,
+  ...
+}: let
+  inherit (lib) mkIf;
+  inherit (osConfig) nest;
+in {
+  imports = [inputs.catppuccin.homeModules.catppuccin];
 
-  catppuccin = {
-    enable = true;
+  config = mkIf nest.profiles.graphical.enable {
+    catppuccin = {
+      enable = true;
 
-    # https://github.com/catppuccin/nix/pull/477
-    flavor = "macchiato";
-    accent = "pink";
+      # https://github.com/catppuccin/nix/pull/477
+      flavor = "macchiato";
+      accent = "pink";
+    };
   };
 }
