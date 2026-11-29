@@ -43,29 +43,19 @@ in {
         # pnpm
       ])
 
-      # NixOS - CLI
+      # NixOS
       (optionals isLinux [
-        brightnessctl
-        ddcutil
-        grim
-        keepassxc
         killall
-        localsend
         nix-output-monitor
-        peaclock
-        playerctl
-        polkit_gnome
-        popsicle
-        qbittorrent
-        slurp
-        wl-clipboard
       ])
 
-      # NixOS - GUI
+      # NixOS - graphical
       (optionals (nest.profiles.graphical.enable && isLinux) [
         (discord.override {withOpenASAR = true;})
         aseprite
+        brightnessctl
         calibre
+        ddcutil
         eog
         hexchat
         inkscape
@@ -75,6 +65,8 @@ in {
         mpv
         nautilus
         openscad
+        peaclock
+        playerctl
         polkit_gnome
         popsicle
         prismlauncher
@@ -82,6 +74,7 @@ in {
         qbittorrent
         tor-browser
         vesktop
+        wl-clipboard
         unstable.obsidian
         unstable.veracrypt
         unstable.cura-appimage

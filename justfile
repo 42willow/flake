@@ -9,10 +9,12 @@ starling:
 alias a-sd := anemone-sd
 [group('anemone')]
 anemone-sd:
-  nix build ".#nixosConfigurations.anemone.config.system.build.sdImage" \
-  --verbose \
-  --log-format internal-json -v \
-  |& nix run nixpkgs#nix-output-monitor -- --json
+  nom build ".#nixosConfigurations.anemone.config.system.build.sdImage"
+# anemone-sd:
+#   nix build ".#nixosConfigurations.anemone.config.system.build.sdImage" \
+#   --verbose \
+#   --log-format internal-json -v \
+#   |& nix run nixpkgs#nix-output-monitor -- --json
 
 alias a-dep := anemone-deploy
 [group('anemone')]
@@ -25,6 +27,12 @@ anemone-deploy:
   --verbose \
   --log-format internal-json -v \
   |& nix run nixpkgs#nix-output-monitor -- --json
+
+alias a-pkgs := anemone-pkgs
+[group('anemone')]
+anemone-pkgs:
+  nix eval --json .#nixosConfigurations.anemone.config.home-manager.users.willow.home.packages --apply 'map (p: p.name)' | jq 'unique' > ~/tmp/anemone-hm.json
+  nix eval --json .#nixosConfigurations.anemone.config.environment.systemPackages --apply 'map (p: p.name)' | jq 'unique' > ~/tmp/anemone-system.json
 
 [group('nixos')]
 clean:

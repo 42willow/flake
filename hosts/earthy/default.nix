@@ -51,6 +51,15 @@ in {
     zsh.enable = true; # no config
   };
 
+  environment.systemPackages = with pkgs; [
+    cifs-utils # samba
+    gparted
+    sops
+    networkmanagerapplet
+  ];
+
+  virtualisation.podman.enable = true;
+
   sops = {
     secrets = {
       healthchecks-earthy-ping-key = mkSecret {
@@ -74,7 +83,6 @@ in {
   };
 
   # samba
-  environment.systemPackages = [pkgs.cifs-utils];
   fileSystems."/mnt/nas" = {
     device = "//192.168.1.30/thinkpad_backup";
     fsType = "cifs";
@@ -96,8 +104,9 @@ in {
         PermitRootLogin = "yes";
       };
     };
-    udisks2.enable = true;
+    gnome.gnome-keyring.enable = true;
     gvfs.enable = true;
+    udisks2.enable = true;
     samba = {
       enable = true;
       package = pkgs.samba4Full; # mDNS and LDAP capability

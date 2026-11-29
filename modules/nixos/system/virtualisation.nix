@@ -1,9 +1,6 @@
 {
   virtualisation = {
-    podman = {
-      enable = true;
-      dockerCompat = true;
-    };
+    podman.dockerCompat = true;
     oci-containers.backend = "podman";
   };
 }
