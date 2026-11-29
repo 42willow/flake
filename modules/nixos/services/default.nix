@@ -1,6 +1,7 @@
 {
   imports = [
     ./actual.nix
+    ./attic.nix
     ./calibre-server.nix
     ./dispatcharr.nix
     ./docuseal.nix

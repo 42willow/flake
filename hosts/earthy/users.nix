@@ -22,6 +22,7 @@ in {
   home-manager.users.willow = {
     programs = {
       # cli
+      attic-client.enable = true;
       atuin.enable = true;
       bat.enable = true; # no config
       beets.enable = true;
@@ -38,6 +39,7 @@ in {
       halloy.enable = true;
       helix.enable = true;
       jjui.enable = true; # no config
+      jujutsu.enable = true;
       nh.enable = true;
       nix-index.enable = true;
       ripgrep.enable = true;
