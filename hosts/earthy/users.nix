@@ -22,7 +22,7 @@ in {
   home-manager.users.willow = {
     programs = {
       # cli
-      attic-client.enable = true;
+      attic-client.enable = false;
       atuin.enable = true;
       bat.enable = true; # no config
       beets.enable = true;

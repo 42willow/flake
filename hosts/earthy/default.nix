@@ -26,7 +26,7 @@ in {
     };
     services = {
       actual.enable = true;
-      attic.enable = true;
+      attic.enable = false;
       calibre-server.enable = true;
       dispatcharr.enable = false;
       docuseal.enable = true;

@@ -15,11 +15,11 @@ in {
 
     extra-substituters = [
       "https://nix-community.cachix.org"
-      "https://attic.raccoon-gourami.ts.net/cache"
+      # "https://attic.raccoon-gourami.ts.net/cache"
     ];
     extra-trusted-public-keys = [
       "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
-      "cache:3BgADAyLxsa1onjnva0Tn8EoY4ViK943dqepreJ2Tiw="
+      # "cache:3BgADAyLxsa1onjnva0Tn8EoY4ViK943dqepreJ2Tiw="
     ];
   };
 
