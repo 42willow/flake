@@ -14,6 +14,7 @@
     ./mpdscribble.nix
     ./radicale.nix
     ./restic.nix
+    ./silverbullet.nix
     ./tailscale.nix
     ./uhf-server.nix
   ];

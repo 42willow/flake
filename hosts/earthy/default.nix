@@ -39,6 +39,7 @@ in {
       mpdscribble.enable = false;
       radicale.enable = true;
       restic.enable = true;
+      silverbullet.enable = false;
       tailscale.enable = true;
       uhf-server.enable = false;
     };
