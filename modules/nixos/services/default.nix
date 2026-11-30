@@ -17,5 +17,6 @@
     ./silverbullet.nix
     ./tailscale.nix
     ./uhf-server.nix
+    ./webdav.nix
   ];
 }

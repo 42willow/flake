@@ -42,6 +42,7 @@ in {
       silverbullet.enable = false;
       tailscale.enable = true;
       uhf-server.enable = false;
+      webdav.enable = true;
     };
   };
 
@@ -100,7 +101,7 @@ in {
     udisks2.enable = true;
     gvfs.enable = true;
     samba = {
-      enable = true;
+      enable = false;
       package = pkgs.samba4Full; # mDNS and LDAP capability
       openFirewall = true;
 
