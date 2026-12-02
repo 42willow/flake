@@ -27,7 +27,6 @@
     casks = [
       "affinity"
       "altserver"
-      "angry-ip-scanner"
       "anki"
       "calibre"
       "deskflow"
