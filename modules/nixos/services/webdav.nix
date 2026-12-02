@@ -1,5 +1,6 @@
 {
   lib,
+  pkgs,
   self,
   config,
   ...
@@ -27,29 +28,38 @@ in {
         };
       };
       templates.webdav-env.content = with config.sops.placeholder; ''
-        USERNAME=${webdav-username}
-        PASSWORD=${webdav-password}
+        RCLONE_USER=${webdav-username}
+        RCLONE_PASS=${webdav-password}
       '';
     };
 
-    services.webdav = {
-      enable = true;
-      environmentFile = config.sops.templates.webdav-env.path;
-      settings = {
-        inherit (cfg) port;
-        address = cfg.host;
-        directory = "/srv/public";
-        permissions = "CRUD"; # create, read, update, delete
-        users = [
-          {
-            username = "{env}USERNAME";
-            password = "{env}PASSWORD";
-          }
-        ];
+    users.users.webdav = {
+      isSystemUser = true;
+      group = "webdav";
+    };
+    users.groups.webdav = {};
+    users.users.willow.extraGroups = ["webdav"];
+
+    systemd.services.webdav = {
+      description = "Rclone WebDAV Server";
+      after = ["network-online.target"];
+      wants = ["network-online.target"];
+      wantedBy = ["multi-user.target"];
+
+      serviceConfig = {
+        User = "webdav";
+        Group = "webdav";
+        EnvironmentFile = config.sops.templates.webdav-env.path;
+        ExecStart = ''
+          ${lib.getExe pkgs.unstable.rclone} serve webdav /srv/public \
+            --addr ${cfg.host}:${toString cfg.port} \
+            --config /dev/null \
+            --umask 002
+        '';
+        Restart = "on-failure";
+        RestartSec = "5s";
       };
     };
-
-    users.users.willow.extraGroups = ["webdav"];
 
     systemd.tmpfiles.rules = [
       "d /srv/public 2775 webdav webdav -"
