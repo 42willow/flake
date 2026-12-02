@@ -37,6 +37,7 @@ in {
       jellyfin.enable = false;
       koito.enable = false;
       mpdscribble.enable = false;
+      music-assistant.enable = true;
       radicale.enable = true;
       restic.enable = true;
       silverbullet.enable = false;
