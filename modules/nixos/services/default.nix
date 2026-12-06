@@ -12,6 +12,7 @@
     ./jellyfin.nix
     ./koito.nix
     ./mpdscribble.nix
+    ./multi-scrobbler.nix
     ./music-assistant.nix
     ./radicale.nix
     ./restic.nix
