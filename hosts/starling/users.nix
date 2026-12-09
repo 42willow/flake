@@ -59,7 +59,7 @@ in {
     nest = {
       services = {
         syncthing = {
-          enable = true;
+          enable = false;
           key = secrets.syncthing-starling-key.path;
           cert = secrets.syncthing-starling-cert.path;
         };

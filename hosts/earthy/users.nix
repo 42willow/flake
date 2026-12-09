@@ -83,7 +83,7 @@ in {
         gammastep.enable = true;
         mpd.enable = true;
         syncthing = {
-          enable = true;
+          enable = false;
           key = secrets.syncthing-earthy-key.path;
           cert = secrets.syncthing-earthy-cert.path;
         };
