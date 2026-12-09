@@ -28,7 +28,7 @@
     kernelModules = ["kvm-intel"];
     extraModulePackages = [];
 
-    supportedFilesystems = ["ntfs" "ext4" "zfs"];
+    supportedFilesystems = ["exfat" "ntfs" "ext4" "zfs"];
   };
 
   # file systems
