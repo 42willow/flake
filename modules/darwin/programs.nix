@@ -1,6 +1,6 @@
 {pkgs, ...}: {
   environment.systemPackages = with pkgs; [
-    unstable.aseprite
+    # unstable.aseprite
     sops
   ];
 }

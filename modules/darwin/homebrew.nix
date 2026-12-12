@@ -1,61 +1,77 @@
 {
   homebrew = {
     enable = true;
-    # onActivation = {
-    #   autoUpdate = true;
-    #   cleanup = "uninstall";
-    #   upgrade = true;
-    # };
+    onActivation = {
+      autoUpdate = true;
+      cleanup = "zap";
+      upgrade = true;
+    };
+
+    # taps = [
+    #   "deskflow/tap"
+    #   "felixkratz/formulae"
+    #   "jackielii/tap"
+    #   "koekeishiya/formulae"
+    # ];
 
     taps = [
-      "deskflow/tap"
-      "felixkratz/formulae"
-      "jackielii/tap"
-      "koekeishiya/formulae"
+      "jurplel/tap"
+      {
+        name = "omlahore/tap";
+        trusted = true;
+      }
+      # {
+      #   name = "jurplel/tap";
+      #   trusted = true;
+      # }
     ];
 
     brews = [
-      # these will gradually be replaced with nixpkgs
-      "gh"
-      "just"
-      "libqalculate"
-      "ncmpcpp"
-      "spicetify-cli"
-      "yazi"
+      "omlahore/tap/removemacai"
+      # "gh"
+      # "just"
+      # "libqalculate"
+      # "ncmpcpp"
+      # "spicetify-cli"
+      # "yazi"
     ];
 
     casks = [
-      "affinity"
-      "altserver"
-      "anki"
-      "calibre"
-      "deskflow"
+      "jurplel/tap/instant-space-switcher"
+
       "font-atkinson-hyperlegible"
       "font-maple-mono-nf"
-      "font-pacifico"
       "ghostty"
-      "hot"
+      "helium-browser"
       "iina"
-      "inkscape"
-      "karabiner-elements"
       "keepassxc"
       "keka"
-      "krita"
       "linearmouse"
-      "microsoft-excel"
-      "microsoft-word"
       "middleclick"
-      "monitorcontrol"
-      "notunes"
       "obsidian"
-      "openscad@snapshot"
-      "orcaslicer"
-      "prismlauncher"
-      "spotify"
-      "thunderbird"
-      "utm"
+      "tailscale"
       "vesktop"
-      "yaak"
+      # "affinity"
+      # "altserver"
+      # "anki"
+      # "calibre"
+      # "deskflow"
+      # "font-pacifico"
+      # "hot"
+      # "inkscape"
+      # "karabiner-elements"
+      # "krita"
+      # "microsoft-excel"
+      # "microsoft-word"
+      # "monitorcontrol"
+      # "notunes"
+      # "openscad@snapshot"
+      # "orcaslicer"
+      # "prismlauncher"
+      # "spotify"
+      # "thunderbird"
+      # "utm"
+      # "yaak"
     ];
   };
 }

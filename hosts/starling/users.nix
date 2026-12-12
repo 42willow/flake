@@ -49,10 +49,10 @@ in {
       zsh.enable = true;
 
       # gui
-      alacritty.enable = true;
+      alacritty.enable = false;
       ghostty.enable = true;
       kitty.enable = false;
-      sioyek.enable = true;
+      sioyek.enable = false;
       zathura.enable = false;
     };
 
@@ -66,7 +66,7 @@ in {
       };
 
       scripts = {
-        bdl.enable = true;
+        bdl.enable = false;
       };
     };
   };
