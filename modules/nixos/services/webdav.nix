@@ -33,12 +33,16 @@ in {
       '';
     };
 
-    users.users.webdav = {
-      isSystemUser = true;
-      group = "webdav";
+    users = {
+      users = {
+        webdav = {
+          isSystemUser = true;
+          group = "webdav";
+        };
+        willow.extraGroups = ["webdav"];
+      };
+      groups.webdav = {};
     };
-    users.groups.webdav = {};
-    users.users.willow.extraGroups = ["webdav"];
 
     systemd.services.webdav = {
       description = "Rclone WebDAV Server";
