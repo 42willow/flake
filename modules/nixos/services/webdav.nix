@@ -9,6 +9,7 @@
   inherit (lib) mkIf;
 
   cfg = config.nest.services.webdav;
+  dir = "/srv/sync";
 in {
   options.nest.services.webdav = mkServiceOption "webdav" {
     port = 3004;
@@ -55,7 +56,7 @@ in {
         Group = "webdav";
         EnvironmentFile = config.sops.templates.webdav-env.path;
         ExecStart = ''
-          ${lib.getExe pkgs.unstable.rclone} serve webdav /srv/public \
+          ${lib.getExe pkgs.unstable.rclone} serve webdav ${dir} \
             --addr ${cfg.host}:${toString cfg.port} \
             --config /dev/null \
             --umask 002
@@ -66,9 +67,9 @@ in {
     };
 
     systemd.tmpfiles.rules = [
-      "d /srv/public 2775 webdav webdav -"
-      "Z /srv/public ~2775 webdav webdav -"
-      "A /srv/public - - - - d:g:webdav:rw-"
+      "d ${dir} 2775 webdav webdav -"
+      "Z ${dir} ~2775 webdav webdav -"
+      "A ${dir} - - - - d:g:webdav:rw-"
     ];
   };
 }
