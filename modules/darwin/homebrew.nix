@@ -44,6 +44,7 @@
       "ghostty"
       "helium-browser"
       "iina"
+      "karabiner-elements"
       "keepassxc"
       "keka"
       "linearmouse"
