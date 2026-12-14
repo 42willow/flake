@@ -57,32 +57,32 @@ in {
         calibre
         ddcutil
         eog
-        hexchat
-        inkscape
         keepassxc
-        libreoffice
         localsend
         mpv
-        nautilus
         openscad
-        peaclock
         playerctl
-        polkit_gnome
-        popsicle
         prismlauncher
-        qalculate-qt
-        qbittorrent
         tor-browser
         vesktop
         wl-clipboard
+        unstable.luciole
         unstable.obsidian
-        unstable.veracrypt
-        unstable.cura-appimage
         # blanket
         # darktable
         # drawio
         # ganttproject-bin
+        # hexchat
+        # inkscape
+        # libreoffice
         # logseq
+        # peaclock
+        # polkit_gnome
+        # popsicle
+        # qalculate-qt
+        # qbittorrent
+        # unstable.cura-appimage
+        # unstable.veracrypt
       ])
     ];
 }
