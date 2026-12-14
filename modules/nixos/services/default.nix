@@ -15,6 +15,7 @@
     ./music-assistant.nix
     ./radicale.nix
     ./restic.nix
+    ./samba.nix
     ./silverbullet.nix
     ./tailscale.nix
     ./uhf-server.nix

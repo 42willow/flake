@@ -40,6 +40,7 @@ in {
       music-assistant.enable = true;
       radicale.enable = true;
       restic.enable = true;
+      samba.enable = true;
       silverbullet.enable = false;
       tailscale.enable = true;
       uhf-server.enable = false;
@@ -110,50 +111,6 @@ in {
     gnome.gnome-keyring.enable = true;
     gvfs.enable = true;
     udisks2.enable = true;
-    samba = {
-      enable = false;
-      package = pkgs.samba4Full; # mDNS and LDAP capability
-      openFirewall = true;
-
-      settings = {
-        global = {
-          "workgroup" = "WORKGROUP";
-          "server string" = "earthy fileserver";
-          "netbios name" = "earthy";
-          "security" = "user";
-
-          "mdns name" = "mdns"; # local system's lowercase hostname over mDNS
-
-          # macos finder view
-          "vfs objects" = "fruit streams_xattr";
-          "fruit:aapl" = "yes";
-          "fruit:model" = "MacBookPro";
-          "fruit:metadata" = "stream";
-          "fruit:posix_rename" = "yes";
-          "fruit:veto_appledouble" = "no";
-        };
-
-        "homes" = {
-          "comment" = "Home Directories";
-          "browseable" = "no";
-          "read only" = "no";
-          "guest ok" = "no";
-          "valid users" = "%S";
-          "create mask" = "0600";
-          "directory mask" = "0700";
-        };
-
-        "shared-ntfs" = {
-          "comment" = "Shared NTFS";
-          "path" = "/mnt/shared";
-          "browseable" = "yes";
-          "read only" = "no";
-          "guest ok" = "no";
-          "valid users" = "willow";
-          "force user" = "willow";
-        };
-      };
-    };
 
     avahi = {
       enable = true;
@@ -163,7 +120,6 @@ in {
         enable = true;
         domain = true; # broadcast mdns
         addresses = true; # broadcast mdns
-        userServices = true; # i.e. samba
       };
     };
 
@@ -187,6 +143,7 @@ in {
 
     fwupd.enable = true;
   };
+
   # required for ZFS
   networking.hostId = "c49b1e3e";
 
