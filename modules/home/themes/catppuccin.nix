@@ -12,6 +12,7 @@ in {
   config = mkIf nest.profiles.graphical.enable {
     catppuccin = {
       enable = true;
+      autoEnable = true;
 
       # https://github.com/catppuccin/nix/pull/477
       flavor = "macchiato";

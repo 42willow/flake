@@ -23,7 +23,7 @@ in {
     programs = {
       # cli
       attic-client.enable = false;
-      atuin.enable = true;
+      atuin.enable = false; # using fzf
       bat.enable = true; # no config
       beets.enable = true;
       btop.enable = true; # no config
@@ -77,6 +77,8 @@ in {
       waybar.enable = true;
       zed.enable = true;
     };
+
+    wayland.windowManager.niri.enable = true;
 
     nest = {
       services = {

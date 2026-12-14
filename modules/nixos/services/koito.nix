@@ -1,6 +1,5 @@
 {
   config,
-  inputs,
   pkgs,
   self,
   lib,
@@ -11,8 +10,6 @@
 
   cfg = config.nest.services.koito;
 in {
-  imports = ["${inputs.nixos-unstable}/nixos/modules/services/web-apps/koito.nix"];
-
   options.nest.services.koito = mkServiceOption "koito" {
     port = 4110;
     tailnet = true;

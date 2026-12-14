@@ -11,9 +11,12 @@ in {
 
   config = mkIf nest.profiles.graphical.enable {
     catppuccin = {
+      enable = true;
+      autoEnable = false;
+      cache.enable = true;
+
       flavor = "macchiato";
       accent = "pink";
-      cache.enable = true;
 
       tty.enable = true;
       fcitx5.enable = config.i18n.inputMethod.enable;

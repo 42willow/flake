@@ -49,8 +49,7 @@ in {
   };
 
   programs = {
-    # build first with niri disabled, then enable after cache is added
-    niri.enable = true;
+    dconf.enable = true; # no config
     steam.enable = true; # no config
     zsh.enable = true; # no config
   };
@@ -116,10 +115,10 @@ in {
       enable = true;
       nssmdns4 = true;
       openFirewall = true;
-      publish = {
-        enable = true;
-        domain = true; # broadcast mdns
-        addresses = true; # broadcast mdns
+      settings.publish = {
+        disable-publishing = false;
+        publish-domain = true; # broadcast mdns
+        publish-addresses = true; # broadcast mdns
       };
     };
 
