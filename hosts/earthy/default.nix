@@ -50,6 +50,7 @@ in {
 
   programs = {
     dconf.enable = true; # no config
+    niri.enable = true; # needed alongside home manager option
     steam.enable = true; # no config
     zsh.enable = true; # no config
   };
