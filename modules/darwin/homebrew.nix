@@ -51,6 +51,7 @@
       "middleclick"
       "obsidian"
       "tailscale"
+      "tidal"
       "vesktop"
       # "affinity"
       # "altserver"
