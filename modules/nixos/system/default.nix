@@ -1,5 +1,6 @@
 {
   imports = [
+    ./ly.nix
     ./misc.nix
     ./network.nix
     ./nix.nix

@@ -102,6 +102,7 @@ in {
   };
 
   services = {
+    displayManager.ly.enable = true;
     openssh = {
       enable = true;
       settings = {
