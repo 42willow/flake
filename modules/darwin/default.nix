@@ -78,6 +78,8 @@ in {
           {app = "/Applications/Helium.app";}
           {app = "/Applications/vesktop.app";}
           {app = "/Applications/KeePassXC.app";}
+          {app = "/Applications/TIDAL.app";}
+          {app = "/System/Applications/Reminders.app";}
           {app = "/Applications/Ghostty.app";}
         ];
         show-recents = false;
