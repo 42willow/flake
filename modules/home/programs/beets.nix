@@ -1,33 +1,12 @@
-{
-  lib,
-  config,
-  pkgs,
-  ...
-}: let
-  inherit (pkgs.stdenv.hostPlatform) isLinux;
-
+let
   musicDir = "/srv/music";
 in {
-  systemd.user.services.mpdstats =
-    lib.mkIf (isLinux
-      && config.services.mpd.enable)
-    {
-      Unit = {
-        Description = "Beets MPDStats daemon";
-        Requires = ["mpd.service"];
-        After = ["mpd.service"];
-      };
-
-      Install.WantedBy = ["default.target"];
-
-      Service = {
-        ExecStart = "${config.programs.beets.package}/bin/beet mpdstats";
-        Restart = "on-failure";
-      };
+  programs.beets = {
+    mpdIntegration = {
+      enableUpdate = true;
+      enableStats = true;
     };
 
-  programs.beets = {
-    mpdIntegration.enableUpdate = true;
     settings = {
       plugins = [
         "musicbrainz"

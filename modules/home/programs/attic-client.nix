@@ -2,14 +2,11 @@
   self,
   config,
   pkgs,
-  inputs,
   ...
 }: let
   inherit (self.lib) mkSecret;
   # inherit (pkgs.stdenv.hostPlatform) isLinux;
 in {
-  imports = ["${inputs.home-manager-unstable}/modules/programs/attic-client.nix"];
-
   sops = {
     secrets.attic-client-token = mkSecret {
       file = "attic";

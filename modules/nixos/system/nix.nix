@@ -30,6 +30,11 @@
     ];
   };
 
+  environment.pathsToLink = [
+    "/share/applications"
+    "/share/xdg-desktop-portal"
+  ];
+
   security.polkit.enable = true;
 
   console.useXkbConfig = true; # Use XKB configuration for TTYs

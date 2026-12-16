@@ -2,88 +2,68 @@
   pkgs,
   osConfig,
   config,
-  lib,
   ...
-}: let
-  cfg = osConfig.nest.profiles.graphical;
-in {
+}: {
   imports = [
     ./binds.nix
+    ./window-rules.nix
   ];
 
-  config = lib.mkIf cfg.enable {
-    programs.niri.settings = {
-      animations.enable = true;
-      prefer-no-csd = true;
+  wayland.windowManager.niri = {
+    portalPackage = pkgs.xdg-desktop-portal-gnome;
+
+    settings = {
+      prefer-no-csd = {};
 
       cursor = {
-        inherit (config.stylix.cursor) size;
-        theme = config.stylix.cursor.name;
-      }; # TODO)) this doesn't fix the big cursor issue
-
-      outputs = {
-        DP-1 = {
-          position = {
-            x = 0;
-            y = 0;
-          };
-        };
-        DP-2 = {
-          position = {
-            x = 0;
-            y = 0;
-          };
-        };
-        eDP-1 = {
-          scale = 1;
-          position = {
-            # x = 2560;
-            x = 1024;
-            y = 0;
-          };
-        };
-        HDMI-A-1 = {
-          position = {
-            x = 0;
-            y = 0;
-          };
-          transform.rotation = 90;
-        };
+        xcursor-theme = config.stylix.cursor.name;
+        xcursor-size = config.stylix.cursor.size;
       };
 
       overview.backdrop-color = "#1e2030";
 
-      window-rules = [
+      # Repeated top-level KDL nodes (multiple `output` blocks + `spawn-at-startup`)
+      _children = [
         {
-          geometry-corner-radius = let
-            radius = 8.0;
-          in {
-            bottom-left = radius;
-            bottom-right = radius;
-            top-left = radius;
-            top-right = radius;
+          output = {
+            _args = ["DP-1"];
+            position._props = {
+              x = 0;
+              y = 0;
+            };
           };
-          clip-to-geometry = true;
-        }
-        # {
-        #   # screencasted windows
-        #   matches = [{is-window-cast-target = true;}];
-        #   border = {
-        #     active-color = "#ed8796";
-        #   };
-        # }
-      ];
-      spawn-at-startup = [
-        {
-          command = [(lib.getExe pkgs.xwayland-satellite-unstable)];
         }
         {
-          command = ["qs"];
+          output = {
+            _args = ["DP-2"];
+            position._props = {
+              x = 0;
+              y = 0;
+            };
+          };
         }
+        {
+          output = {
+            _args = ["eDP-1"];
+            scale = 1;
+            position._props = {
+              x = 1024;
+              y = 0;
+            };
+          };
+        }
+        {
+          output = {
+            _args = ["HDMI-A-1"];
+            position._props = {
+              x = 0;
+              y = 0;
+            };
+            transform = "90";
+          };
+        }
+        {spawn-at-startup = ["qs"];}
       ];
-      environment = {
-        DISPLAY = ":0"; # xwayland-satellite
-      };
 
       input = {
         keyboard.xkb = {
@@ -92,9 +72,7 @@ in {
         touchpad = {
           accel-speed = 0.4;
         };
-        focus-follows-mouse = {
-          # allow focus-follows-mouse only when it will not scroll the view
-          enable = true;
+        focus-follows-mouse._props = {
           max-scroll-amount = "0%";
         };
       };
@@ -105,7 +83,7 @@ in {
         gaps = 5;
         center-focused-column = "never";
 
-        preset-column-widths = [
+        preset-column-widths._children = [
           {proportion = 1.0 / 3.0;}
           {proportion = 1.0 / 2.0;}
           {proportion = 2.0 / 3.0;}
@@ -113,14 +91,12 @@ in {
         default-column-width.proportion = 0.5;
 
         border = {
-          enable = true;
           width = 2;
-
-          active.color = "#f5bde6";
-          inactive.color = "#24273a";
+          active-color = "#f5bde6";
+          inactive-color = "#24273a";
         };
-        focus-ring.enable = false;
-        insert-hint.display.color = "#f5bde680";
+        focus-ring.off = {};
+        insert-hint.color = "#f5bde680";
         background-color = "#1e2030";
       };
     };

@@ -55,24 +55,25 @@
   };
 
   inputs = {
-    nixos-stable.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixos-stable.url = "github:nixos/nixpkgs/nixos-26.11";
     nixos-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
 
-    darwin-stable.url = "github:nixos/nixpkgs/nixpkgs-26.05-darwin";
+    nixpkgs-stable.url = "github:nixos/nixpkgs/nixpkgs-26.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixpkgs-unstable";
 
     nix-darwin = {
-      url = "github:nix-darwin/nix-darwin/nix-darwin-26.05";
-      inputs.nixpkgs.follows = "darwin-stable";
+      url = "github:nix-darwin/nix-darwin/nix-darwin-26.11";
+      inputs.nixpkgs.follows = "nixpkgs-stable";
     };
 
     # themes
     catppuccin = {
-      url = "github:catppuccin/nix/release-26.05";
+      url = "github:catppuccin/nix/release-26.11";
       inputs.nixpkgs.follows = "nixos-stable";
     };
+
     stylix = {
-      url = "github:danth/stylix/release-26.05";
+      url = "github:danth/stylix/release-26.11";
       inputs = {
         nixpkgs.follows = "nixos-stable";
         systems.follows = "systems";
@@ -92,7 +93,7 @@
 
     # home-manager
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixos-stable";
     };
     home-manager-unstable = {
@@ -131,14 +132,6 @@
     firefox-cascade = {
       url = "github:cascadefox/cascade";
       flake = false;
-    };
-
-    niri = {
-      url = "github:sodiboo/niri-flake";
-      inputs = {
-        nixpkgs.follows = "nixos-unstable";
-        nixpkgs-stable.follows = "nixos-stable";
-      };
     };
 
     nix-index-database = {

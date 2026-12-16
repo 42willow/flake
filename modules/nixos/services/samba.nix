@@ -60,6 +60,6 @@ in {
         };
       };
     };
-    services.avahi.publish.userServices = lib.mkDefault true;
+    services.avahi.settings.publish.disable-user-service-publishing = lib.mkDefault false;
   };
 }

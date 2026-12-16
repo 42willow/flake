@@ -49,7 +49,7 @@ in {
       # Bridge between MPD and MPRIS
       mpdris2 = {
         enable = true;
-        notifications = true;
+        settings.Bling.notify = true;
       };
     };
   };

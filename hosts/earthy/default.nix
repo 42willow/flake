@@ -49,8 +49,8 @@ in {
   };
 
   programs = {
-    # build first with niri disabled, then enable after cache is added
-    niri.enable = true;
+    dconf.enable = true; # no config
+    niri.enable = true; # needed alongside home manager option
     steam.enable = true; # no config
     zsh.enable = true; # no config
   };
@@ -102,6 +102,7 @@ in {
   };
 
   services = {
+    displayManager.ly.enable = true;
     openssh = {
       enable = true;
       settings = {
@@ -116,10 +117,10 @@ in {
       enable = true;
       nssmdns4 = true;
       openFirewall = true;
-      publish = {
-        enable = true;
-        domain = true; # broadcast mdns
-        addresses = true; # broadcast mdns
+      settings.publish = {
+        disable-publishing = false;
+        publish-domain = true; # broadcast mdns
+        publish-addresses = true; # broadcast mdns
       };
     };
 
