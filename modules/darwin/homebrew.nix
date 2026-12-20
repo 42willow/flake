@@ -50,6 +50,7 @@
       "linearmouse"
       "middleclick"
       "obsidian"
+      "protonvpn"
       "tailscale-app"
       "tidal"
       "vesktop"
