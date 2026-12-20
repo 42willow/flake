@@ -50,7 +50,7 @@
       "linearmouse"
       "middleclick"
       "obsidian"
-      "tailscale"
+      "tailscale-app"
       "tidal"
       "vesktop"
       # "affinity"
