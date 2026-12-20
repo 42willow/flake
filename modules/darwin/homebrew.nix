@@ -54,6 +54,7 @@
       "tailscale-app"
       "tidal"
       "vesktop"
+      "yaak"
       # "affinity"
       # "altserver"
       # "anki"
@@ -74,7 +75,6 @@
       # "spotify"
       # "thunderbird"
       # "utm"
-      # "yaak"
     ];
   };
 }
