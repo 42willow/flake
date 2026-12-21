@@ -51,6 +51,7 @@
       "middleclick"
       "obsidian"
       "protonvpn"
+      "steam"
       "tailscale-app"
       "tidal"
       "vesktop"
