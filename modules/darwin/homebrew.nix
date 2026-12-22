@@ -47,6 +47,7 @@
       "karabiner-elements"
       "keepassxc"
       "keka"
+      "libreoffice"
       "linearmouse"
       "middleclick"
       "obsidian"
