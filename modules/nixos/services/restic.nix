@@ -46,9 +46,11 @@ in {
           "/home/willow/.ssh"
           "/home/willow/docs"
           "/home/willow/flake"
-          "/home/willow/media"
+          "/home/willow/git"
+          "/home/willow/secrets"
           "/home/willow/shared"
           "/home/willow/tmp"
+          "/srv"
         ];
         repository = "/mnt/nas/restic";
         timerConfig = {
