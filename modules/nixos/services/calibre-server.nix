@@ -35,8 +35,10 @@ in {
       libraries = [ebooksPath];
     };
 
+    users.users.willow.extraGroups = ["calibre-server"];
+
     systemd.tmpfiles.rules = [
-      "d ${ebooksPath} 0777 willow users -"
+      "d ${ebooksPath} 0775 calibre-server calibre-server -"
     ];
   };
 }
