@@ -9,7 +9,7 @@
   inherit (lib) mkIf;
 
   cfg = config.nest.services.webdav;
-  dir = "/srv/sync";
+  dir = "/srv/storage";
 in {
   options.nest.services.webdav = mkServiceOption "webdav" {
     port = 3004;
@@ -34,17 +34,6 @@ in {
       '';
     };
 
-    users = {
-      users = {
-        webdav = {
-          isSystemUser = true;
-          group = "webdav";
-        };
-        willow.extraGroups = ["webdav"];
-      };
-      groups.webdav = {};
-    };
-
     systemd.services.webdav = {
       description = "Rclone WebDAV Server";
       after = ["network-online.target"];
@@ -52,14 +41,14 @@ in {
       wantedBy = ["multi-user.target"];
 
       serviceConfig = {
-        User = "webdav";
-        Group = "webdav";
+        User = "willow";
+        Group = "users";
+        ProtectHome = true;
         EnvironmentFile = config.sops.templates.webdav-env.path;
         ExecStart = ''
           ${lib.getExe pkgs.unstable.rclone} serve webdav ${dir} \
             --addr ${cfg.host}:${toString cfg.port} \
-            --config /dev/null \
-            --umask 002
+            --config /dev/null
         '';
         Restart = "on-failure";
         RestartSec = "5s";
@@ -67,9 +56,7 @@ in {
     };
 
     systemd.tmpfiles.rules = [
-      "d ${dir} 2775 webdav webdav -"
-      "Z ${dir} ~2775 webdav webdav -"
-      "A ${dir} - - - - d:g:webdav:rw-"
+      "d ${dir} 0755 willow users -"
     ];
   };
 }

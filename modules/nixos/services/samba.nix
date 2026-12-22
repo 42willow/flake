@@ -10,10 +10,8 @@
 
   cfg = config.nest.services.samba;
 in {
-  options.nest.services.samba = mkServiceOption "samba" {
-    port = 445; # default
-    tailnet = true;
-  };
+  options.nest.services.samba = mkServiceOption "samba" {};
+  # already accessible on default port over tailnet
 
   config = mkIf cfg.enable {
     services.samba = {
@@ -30,13 +28,18 @@ in {
 
           "mdns name" = "mdns"; # local system's lowercase hostname over mDNS
 
-          # macos finder view
-          "vfs objects" = "fruit streams_xattr";
+          "vfs objects" = "catia fruit streams_xattr";
           "fruit:aapl" = "yes";
           "fruit:model" = "MacBookPro";
           "fruit:metadata" = "stream";
           "fruit:posix_rename" = "yes";
           "fruit:veto_appledouble" = "no";
+          "fruit:wipe_intentionally_left_blank_rfork" = "yes";
+          "fruit:delete_empty_adfiles" = "yes";
+
+          # Keep macOS Finder metadata files out of your shared WebDAV tree
+          "veto files" = "/._*/.DS_Store/";
+          "delete veto files" = "yes";
         };
 
         "homes" = {
@@ -49,9 +52,9 @@ in {
           "directory mask" = "0700";
         };
 
-        "shared-ntfs" = {
-          "comment" = "Shared NTFS";
-          "path" = "/mnt/shared";
+        "storage" = {
+          "comment" = "Homelab Storage";
+          "path" = "/srv/storage";
           "browseable" = "yes";
           "read only" = "no";
           "guest ok" = "no";
@@ -60,6 +63,7 @@ in {
         };
       };
     };
+
     services.avahi.settings.publish.disable-user-service-publishing = lib.mkDefault false;
   };
 }
