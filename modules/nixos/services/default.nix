@@ -2,6 +2,7 @@
   imports = [
     ./actual.nix
     ./attic.nix
+    ./bookorbit.nix
     ./calibre-server.nix
     ./dispatcharr.nix
     ./docuseal.nix

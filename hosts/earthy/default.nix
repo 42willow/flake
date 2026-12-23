@@ -27,6 +27,7 @@ in {
     services = {
       actual.enable = true;
       attic.enable = false;
+      bookorbit.enable = true;
       calibre-server.enable = true;
       dispatcharr.enable = false;
       docuseal.enable = true;

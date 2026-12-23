@@ -10,7 +10,16 @@
 
   cfg = config.nest.services.tailscale;
 in {
-  options.nest.services.tailscale = mkServiceOption "tailscale" {};
+  options.nest.services.tailscale =
+    mkServiceOption "tailscale" {}
+    // {
+      tailnetName = lib.mkOption {
+        type = lib.types.str;
+        default = "raccoon-gourami";
+        readOnly = true;
+        description = "The tailnet name.";
+      };
+    };
 
   config = mkIf cfg.enable {
     services.tailscale = {
