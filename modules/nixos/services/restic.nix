@@ -63,7 +63,6 @@ in {
           "--keep-monthly 12"
         ];
         exclude = [
-          "secrets"
           ".cache/"
           # rust
           ".cargo/"
