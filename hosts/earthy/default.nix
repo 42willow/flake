@@ -6,7 +6,8 @@
   ...
 }: let
   inherit (self.lib) mkSecret;
-  inherit (config.sops) secrets;
+  inherit (config.sops) secrets templates;
+  inherit (config.nest) user;
 in {
   imports = [
     ./hardware-configuration.nix
@@ -72,6 +73,8 @@ in {
 
   virtualisation.podman.enable = true;
 
+  users.users.${user.name}.linger = true;
+
   sops = {
     secrets = {
       healthchecks-earthy-ping-key = mkSecret {
@@ -117,7 +120,7 @@ in {
       "x-systemd.device-timeout=5s"
       "x-systemd.mount-timeout=5s"
       "x-systemd.requires=network-online.target"
-      "credentials=${config.sops.templates.samba-nas-env.path}"
+      "credentials=${templates.samba-nas-env.path}"
     ];
   };
 

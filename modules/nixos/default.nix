@@ -34,7 +34,6 @@ in {
     shell = pkgs.zsh;
     initialHashedPassword = "";
     openssh.authorizedKeys.keyFiles = keys;
-    linger = true;
   };
   users.users.root.openssh.authorizedKeys.keyFiles = keys;
 }
