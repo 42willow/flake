@@ -2,6 +2,8 @@
   imports = [
     ./actual.nix
     ./attic.nix
+    ./beszel-agent.nix
+    ./beszel-hub.nix
     ./bookorbit.nix
     ./calibre-server.nix
     ./dispatcharr.nix

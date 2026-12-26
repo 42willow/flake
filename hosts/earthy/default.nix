@@ -27,6 +27,12 @@ in {
     services = {
       actual.enable = true;
       attic.enable = false;
+      beszel-hub.enable = true;
+      beszel-agent = {
+        enable = true;
+        keyFile = secrets.beszel_agent_earthy_key.path;
+        tokenFile = secrets.beszel_agent_earthy_token.path;
+      };
       bookorbit.enable = true;
       calibre-server.enable = true;
       dispatcharr.enable = false;
@@ -80,6 +86,18 @@ in {
       samba-nas-password = mkSecret {
         file = "samba-nas";
         key = "password";
+      };
+      beszel_agent_earthy_key = mkSecret {
+        file = "beszel";
+        key = "agent/earthy/key";
+        owner = "beszel-agent";
+        group = "beszel-agent";
+      };
+      beszel_agent_earthy_token = mkSecret {
+        file = "beszel";
+        key = "agent/earthy/token";
+        owner = "beszel-agent";
+        group = "beszel-agent";
       };
     };
     templates.samba-nas-env.content = with config.sops.placeholder; ''
