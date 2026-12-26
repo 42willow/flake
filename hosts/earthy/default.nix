@@ -34,7 +34,7 @@ in {
         tokenFile = secrets.beszel_agent_earthy_token.path;
       };
       bookorbit.enable = true;
-      calibre-server.enable = true;
+      calibre-server.enable = false;
       dispatcharr.enable = false;
       docuseal.enable = true;
       freshrss.enable = true;
