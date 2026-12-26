@@ -14,7 +14,8 @@
     path ? "",
     port ? null,
   }:
-    assert port == null || builtins.isInt port; let
+    assert port == null || builtins.isInt port;
+    let
       portSuffix =
         if builtins.isInt port
         then ":${toString port}"

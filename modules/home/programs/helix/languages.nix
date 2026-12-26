@@ -154,7 +154,7 @@ in {
         {
           name = "nix";
           language-servers = ["nixd"];
-          formatter.command = lib.getExe pkgs.alejandra;
+          formatter.command = lib.getExe pkgs.unstable.alejandra;
         }
         {
           name = "rust";
