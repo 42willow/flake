@@ -7,7 +7,11 @@
 }: let
   inherit (osConfig) nest;
 in {
-  imports = [inputs.stylix.homeModules.stylix];
+  imports = [
+    inputs.stylix.homeModules.stylix
+    # `home-manager.useGlobalPkgs` disables `nixpkgs` options in user profiles
+    {config.stylix.overlays.enable = false;}
+  ];
 
   config = lib.mkIf nest.profiles.graphical.enable {
     stylix = {
