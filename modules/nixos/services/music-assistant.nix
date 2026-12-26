@@ -27,6 +27,10 @@ in {
       };
       extraOptions = [
         "--network=host"
+        ''--health-cmd=python3 -c "import urllib.request; urllib.request.urlopen('http://localhost:${toString cfg.port}/')"''
+        "--health-interval=30s"
+        "--health-timeout=5s"
+        "--health-retries=3"
       ];
     };
   };

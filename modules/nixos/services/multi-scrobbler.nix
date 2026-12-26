@@ -200,6 +200,12 @@ in {
       environmentFiles = [
         config.sops.templates."multi-scrobbler.env".path
       ];
+      extraOptions = [
+        ''--health-cmd=["/nodejs/bin/node", "-e", "fetch('http://localhost:9078/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]''
+        "--health-interval=30s"
+        "--health-timeout=5s"
+        "--health-retries=3"
+      ];
     };
 
     systemd.tmpfiles.rules = [
