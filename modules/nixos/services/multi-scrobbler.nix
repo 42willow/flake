@@ -189,8 +189,9 @@ in {
 
     virtualisation.oci-containers.containers.multi-scrobbler = {
       image = "ghcr.io/foxxmd/multi-scrobbler:latest";
-      user = "${toString config.users.users.scrobbler.uid}:${toString config.users.groups.scrobbler.gid}";
+      labels."io.containers.autoupdate" = "registry";
       autoStart = true;
+      user = "${toString config.users.users.scrobbler.uid}:${toString config.users.groups.scrobbler.gid}";
       ports = ["${cfg.host}:${toString cfg.port}:9078"];
       volumes = [
         "${stateDir}:/config"

@@ -17,6 +17,7 @@ in {
   config = mkIf cfg.enable {
     virtualisation.oci-containers.containers.music-assistant = {
       image = "ghcr.io/music-assistant/server:latest";
+      labels."io.containers.autoupdate" = "registry";
       autoStart = true;
       volumes = [
         "/var/lib/music-assistant:/data"
