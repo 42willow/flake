@@ -63,7 +63,7 @@ in {
         HOST = cfg.host;
         PORT = cfg.port;
         APP_DATA_PATH = dataDir;
-        APP_URL = "https://bookorbit.${cfg.host}.${config.nest.services.tailscale.tailnetName}.ts.net";
+        APP_URL = "https://bookorbit.${config.nest.services.tailscale.tailnetName}.ts.net";
       };
       environmentFile = config.sops.templates.bookorbit-env.path;
     };
