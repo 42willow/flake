@@ -10,7 +10,7 @@
   cfg = config.nest.services.docuseal;
 in {
   options.nest.services.docuseal = mkServiceOption "docuseal" {
-    port = 3000;
+    port = 3009;
     tailnet = true;
   };
 
