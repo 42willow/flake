@@ -6,15 +6,22 @@
   ...
 }: let
   inherit (self.lib) mkSecret mkServiceOption;
-  inherit (lib) mkIf;
+  inherit (lib) mkIf mkOption types;
 
   cfg = config.nest.services.webdav;
-  dir = "/srv/storage";
 in {
-  options.nest.services.webdav = mkServiceOption "webdav" {
-    port = 3004;
-    tailnet = true;
-  };
+  options.nest.services.webdav =
+    mkServiceOption "webdav" {
+      port = 3004;
+      tailnet = true;
+    }
+    // {
+      dataDir = mkOption {
+        type = types.path;
+        default = "/srv/storage";
+        description = "Directory to serve over WebDAV.";
+      };
+    };
 
   config = mkIf cfg.enable {
     sops = {
@@ -46,7 +53,7 @@ in {
         ProtectHome = true;
         EnvironmentFile = config.sops.templates.webdav-env.path;
         ExecStart = ''
-          ${lib.getExe pkgs.unstable.rclone} serve webdav ${dir} \
+          ${lib.getExe pkgs.unstable.rclone} serve webdav ${cfg.dataDir} \
             --addr ${cfg.host}:${toString cfg.port} \
             --config /dev/null
         '';
@@ -56,7 +63,7 @@ in {
     };
 
     systemd.tmpfiles.rules = [
-      "d ${dir} 0755 willow users -"
+      "d ${cfg.dataDir} 0755 willow users -"
     ];
   };
 }

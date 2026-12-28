@@ -17,6 +17,7 @@
     ./mpdscribble.nix
     ./multi-scrobbler.nix
     ./music-assistant.nix
+    ./paperless.nix
     ./radicale.nix
     ./restic.nix
     ./samba.nix

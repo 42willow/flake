@@ -47,6 +47,7 @@ in {
       mpdscribble.enable = false;
       multi-scrobbler.enable = true;
       music-assistant.enable = true;
+      paperless.enable = true;
       radicale.enable = true;
       restic.enable = true;
       samba.enable = true;

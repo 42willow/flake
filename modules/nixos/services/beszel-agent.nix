@@ -8,7 +8,6 @@
   inherit (lib) mkIf types mkOption;
 
   cfg = config.nest.services.beszel-agent;
-  inherit (cfg) dataDir;
 in {
   options.nest.services.beszel-agent =
     mkServiceOption "beszel agent" {
@@ -31,7 +30,7 @@ in {
       };
     };
   config = mkIf cfg.enable {
-    services.restic.backups.remotebackup.paths = [dataDir];
+    services.restic.backups.remotebackup.paths = [cfg.dataDir];
 
     users = {
       users.beszel-agent = {
